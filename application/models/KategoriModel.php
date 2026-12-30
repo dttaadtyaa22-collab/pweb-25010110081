@@ -20,17 +20,18 @@ class KategoriModel extends CI_Model
 
     public function insert($data)
     {
-        $this->db->insert('kategori', $data);
+        return $this->db->insert('kategori', $data);
     }
 
     public function update($id, $data)
     {
-        $this->db->where('kategori_id', $id)->update('kategori', $data);
+        $this->db->where('kategori_id', $id);
+        return $this->db->update('kategori', $data);
     }
 
     public function delete($id)
     {
-        $this->db->delete('kategori', ['kategori_id' => $id]);
+        return $this->db->delete('kategori', ['kategori_id' => $id]);
     }
 
     public function count_produk($id)
