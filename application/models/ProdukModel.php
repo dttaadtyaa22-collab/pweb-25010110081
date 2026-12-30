@@ -28,16 +28,17 @@ class ProdukModel extends CI_Model
 
     public function insert($data)
     {
-        $this->db->insert('produk', $data);
+        return $this->db->insert('produk', $data);
     }
 
     public function update($id, $data)
     {
-        $this->db->where('produk_id', $id)->update('produk', $data);
+        $this->db->where('produk_id', $id);
+        return $this->db->update('produk', $data);
     }
 
     public function delete($id)
     {
-        $this->db->delete('produk', ['produk_id' => $id]);
+        return $this->db->delete('produk', ['produk_id' => $id]);
     }
 }
